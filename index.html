@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>珊海智控 · 灯光控制与海水养殖论坛</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="hero container">
+    <p class="tag">智能照明 · 海缸生态</p>
+    <h1>珊海智控灯光平台</h1>
+    <p class="subtitle">快速配置灯具光谱、生成二维码、一键导出到灯具，同时与海水养殖玩家交流实战经验。</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card control-card">
+      <h2>灯光控制面板</h2>
+      <p class="hint">调节光照参数并生成可分享二维码。</p>
+
+      <div class="sliders">
+        <label>蓝光强度 <span id="blueValue">70%</span>
+          <input type="range" id="blue" min="0" max="100" value="70">
+        </label>
+        <label>白光强度 <span id="whiteValue">50%</span>
+          <input type="range" id="white" min="0" max="100" value="50">
+        </label>
+        <label>UV强度 <span id="uvValue">40%</span>
+          <input type="range" id="uv" min="0" max="100" value="40">
+        </label>
+        <label>红绿补光 <span id="rgValue">20%</span>
+          <input type="range" id="rg" min="0" max="100" value="20">
+        </label>
+      </div>
+
+      <div class="schedule">
+        <label>开灯时间
+          <input type="time" id="startTime" value="09:00">
+        </label>
+        <label>关灯时间
+          <input type="time" id="endTime" value="20:30">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="primary">生成二维码</button>
+        <button id="exportBtn">导出灯具配置</button>
+      </div>
+
+      <textarea id="profileJson" rows="8" readonly></textarea>
+      <p class="hint small">提示：导出的JSON可复制到灯具控制系统，或通过二维码扫码导入。</p>
+    </section>
+
+    <section class="card qr-card">
+      <h2>控制二维码</h2>
+      <p class="hint">扫码后可获取当前灯光配置。</p>
+      <div id="qrcode" class="qrcode"></div>
+      <a id="downloadLink" class="download-link" download="light-profile.json">下载当前配置文件</a>
+    </section>
+
+    <section class="card guide-card">
+      <h2>新手使用指南（3分钟）</h2>
+      <ol class="guide-list">
+        <li><strong>打开网页：</strong>双击 <code>index.html</code> 即可用浏览器打开（建议 Chrome）。</li>
+        <li><strong>设置灯光：</strong>拖动滑块设置蓝光/白光/UV/补光强度，再设置开灯和关灯时间。</li>
+        <li><strong>生成二维码：</strong>点击“生成二维码”，手机扫码即可看到当前配置内容。</li>
+        <li><strong>导出到灯具：</strong>点击“导出灯具配置”，会下载 <code>light-profile.json</code> 文件。</li>
+        <li><strong>导入灯具系统：</strong>打开你的灯具 App 或控制后台，找到“导入配置/导入场景”，选择该 JSON 文件。</li>
+      </ol>
+      <p class="hint">如果你的灯具品牌只支持“扫码导入”，直接使用右侧二维码即可；如果支持“文件导入”，就用下载的 JSON 文件。</p>
+    </section>
+
+    <section class="card forum-card">
+      <h2>海水养殖论坛</h2>
+      <p class="hint">记录你的海缸参数与养殖心得，和大家一起迭代更稳的系统。</p>
+
+      <form id="postForm" class="post-form">
+        <input type="text" id="author" placeholder="昵称（例如：珊瑚守护者）" required>
+        <input type="text" id="title" placeholder="帖子标题（例如：LPS 夜间缩头怎么处理？）" required>
+        <textarea id="content" placeholder="分享你的水质参数、光照设置、处理过程..." rows="4" required></textarea>
+        <button type="submit" class="primary">发布帖子</button>
+      </form>
+
+      <div id="postList" class="post-list"></div>
+    </section>
+  </main>
+</body>
+</html>
