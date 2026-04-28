@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>虚拟海水缸造景模拟器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="tank-panel">
+        <h1>虚拟海水缸造景模拟器</h1>
+        <p class="subtitle">拖拽石头、珊瑚和海草，快速模拟你的海缸布局。</p>
+        <div id="tank" class="tank" aria-label="海水缸画布"></div>
+      </section>
+
+      <aside class="controls">
+        <section>
+          <h2>组件库</h2>
+          <div class="palette">
+            <button data-type="rock">石头</button>
+            <button data-type="coral">珊瑚</button>
+            <button data-type="seaweed">海草</button>
+            <button data-type="anemone">海葵</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>参数</h2>
+          <label>
+            光照强度
+            <input id="light" type="range" min="20" max="100" value="70" />
+          </label>
+          <label>
+            水流强度
+            <input id="flow" type="range" min="0" max="100" value="35" />
+          </label>
+        </section>
+
+        <section>
+          <h2>操作</h2>
+          <div class="actions">
+            <button id="randomize">随机造景</button>
+            <button id="clear">清空</button>
+          </div>
+          <p class="hint">提示：双击任意组件可删除；拖拽可移动位置。</p>
+        </section>
+      </aside>
+    </main>
+
+    <template id="item-template">
+      <div class="item" draggable="false"></div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
